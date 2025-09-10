@@ -6,6 +6,8 @@ def personality_score():
     hufflepuff_score = 0 
     ravenclaw_score = 0
 
+    answers = []
+
     print("Welcome to the Hogwarts House Quiz! \nSelect from [a, b, c, or d] to answer. \nAnswer honestly to reveal the Sorting Hat's choice!")
 
     #Question 1 
@@ -16,6 +18,7 @@ def personality_score():
     print("D. Earth")
 
     answer = input("> ").strip().lower()
+    answers.append(answer) 
     if answer == "a":
         gryffindor_score += 1
     elif answer == "b":
@@ -35,6 +38,7 @@ def personality_score():
     print("C. Ash, 11 inches, Unicorn hair core")
     print("D. Black Walnut, 13 inches, dragon heartstring core ")
     answer = input("> ").strip().lower()
+    answers.append(answer) 
     if answer == "a":
         gryffindor_score += 1
     elif answer == "b":
@@ -54,6 +58,7 @@ def personality_score():
     print("C. At the Quidditch pitch, watching the new team tryouts with friends.")
     print("D. Taking a walk through the grounds with a friend, stopping to sketch old architecture and special magical plant species.")
     answer = input("> ").strip().lower()
+    answers.append(answer) 
     if answer == "a":
         gryffindor_score += 1
     elif answer == "b":
@@ -73,6 +78,7 @@ def personality_score():
     print("C. Auror")
     print("D. Obliviator")
     answer = input("> ").strip().lower()
+    answers.append(answer) 
     if answer == "a":
         gryffindor_score += 1
     elif answer == "b":
@@ -92,6 +98,7 @@ def personality_score():
     print("C. A transfiguration spell")
     print("D. I wouldn't respond with magic!")
     answer = input("> ").strip().lower()
+    answers.append(answer) 
     if answer == "a":
         gryffindor_score += 1
     elif answer == "b":
@@ -111,6 +118,7 @@ def personality_score():
     print("C. Wry, witty and the friend people go to when they need something, because you'll have it. ")
     print("D. Happy to be invited, just, and always working toward your goals. ")
     answer = input("> ").strip().lower()
+    answers.append(answer) 
     if answer == "a":
         gryffindor_score += 1
     elif answer == "b":
@@ -131,6 +139,7 @@ def personality_score():
     print("C. Offer your friend a cup of tea and tell them you'll help them make peace with the bully. ")
     print("D. Challenge them to a duel and work things out through confrontation.")
     answer = input("> ").strip().lower()
+    answers.append(answer) 
     if answer == "a":
         gryffindor_score += 1
     elif answer == "b":
@@ -151,6 +160,7 @@ def personality_score():
     print("C. Luna Lovegood ")
     print("D. Severus Snape")
     answer = input("> ").strip().lower()
+    answers.append(answer) 
     if answer == "a":
         gryffindor_score += 1
     elif answer == "b":
@@ -175,6 +185,8 @@ def personality_score():
     house = max(scores, key= scores.get)
     print(f"You belong in {house}!!")
 
+    return house , answers
+
 
 
 
@@ -182,8 +194,16 @@ def personality_score():
 def main():
 
     username = input("What's your username?")   
-     
-    personality_score() 
+   
+    house, answers = personality_score() 
+
+    filename = f"{username}.txt" 
+    with open(filename, 'w') as f:
+        f.write(f"House: {house}\n") 
+
+    print(f"{filename} created with your house: {house}")
+
+    
 
 if __name__ == '__main__': 
     main()
