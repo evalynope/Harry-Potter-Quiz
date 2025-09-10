@@ -1,3 +1,11 @@
+def get_answers():
+    valid_answers = ["a", "b", "c", "d"]
+    while True:
+        answer = input("> ").strip().lower()
+        if answer in valid_answers:
+            return answer
+        print("Not a valid answer. Please enter [A], [B], [C], or [D].")
+
 
 def personality_score():
 
@@ -8,8 +16,6 @@ def personality_score():
 
     answers = []
 
-    print("Welcome to the Hogwarts House Quiz! \nSelect from [a, b, c, or d] to answer. \nAnswer honestly to reveal the Sorting Hat's choice!")
-
     #Question 1 
     print("1. The classic question: which element do you relate to most?")
     print("A. Fire")
@@ -17,7 +23,7 @@ def personality_score():
     print("C. Water")
     print("D. Earth")
 
-    answer = input("> ").strip().lower()
+    answer = get_answers()
     answers.append(answer) 
     if answer == "a":
         gryffindor_score += 1
@@ -37,34 +43,34 @@ def personality_score():
     print("B. Holly, 11 and a half inches, Phoenix tail feather core")
     print("C. Ash, 11 inches, Unicorn hair core")
     print("D. Black Walnut, 13 inches, dragon heartstring core ")
-    answer = input("> ").strip().lower()
+    answer = get_answers()
     answers.append(answer) 
     if answer == "a":
-        gryffindor_score += 1
-    elif answer == "b":
-        ravenclaw_score += 1
-    elif answer == "c":
         slytherin_score += 1
-    elif answer == "d":
+    elif answer == "b":
+        gryffindor_score += 1
+    elif answer == "c":
         hufflepuff_score += 1
+    elif answer == "d":
+        ravenclaw_score += 1
     else:
         print("Not a valid answer. Please enter [A], [B], [C], or [D].")
 
     #3
 
     print("3. It's Saturday at Hogwarts. Where can you be found?")
-    print("A. In the dungeons, practicing restricted magic.")
+    print("A. In the dungeons, practicing restricted magic with a few trusted friends.")
     print("B. In a comfy chair in the library, buried in parchment, doing research for an extra credit in charms.")
     print("C. At the Quidditch pitch, watching the new team tryouts with friends.")
-    print("D. Taking a walk through the grounds with a friend, stopping to sketch old architecture and special magical plant species.")
-    answer = input("> ").strip().lower()
+    print("D. Taking a walk through the grounds with a friend, talking about endangered magical creatures and sketching special magical plant species.")
+    answer = get_answers()
     answers.append(answer) 
     if answer == "a":
-        gryffindor_score += 1
+        slytherin_score += 1
     elif answer == "b":
         ravenclaw_score += 1
     elif answer == "c":
-        slytherin_score += 1
+        gryffindor_score += 1
     elif answer == "d":
         hufflepuff_score += 1
     else:
@@ -77,16 +83,16 @@ def personality_score():
     print("B. Wandmaker")
     print("C. Auror")
     print("D. Obliviator")
-    answer = input("> ").strip().lower()
+    answer = get_answers()
     answers.append(answer) 
     if answer == "a":
-        gryffindor_score += 1
+        hufflepuff_score += 1
     elif answer == "b":
         ravenclaw_score += 1
     elif answer == "c":
-        slytherin_score += 1
+        gryffindor_score += 1
     elif answer == "d":
-        hufflepuff_score += 1
+        slytherin_score += 1
     else:
         print("Not a valid answer. Please enter [A], [B], [C], or [D].")
 
@@ -97,14 +103,14 @@ def personality_score():
     print("B. A jinx or hex")
     print("C. A transfiguration spell")
     print("D. I wouldn't respond with magic!")
-    answer = input("> ").strip().lower()
+    answer = get_answers()
     answers.append(answer) 
     if answer == "a":
-        gryffindor_score += 1
-    elif answer == "b":
         ravenclaw_score += 1
-    elif answer == "d":
+    elif answer == "b":
         slytherin_score += 1
+    elif answer == "c":
+        gryffindor_score+= 1
     elif answer == "d":
         hufflepuff_score += 1
     else:
@@ -117,7 +123,7 @@ def personality_score():
     print("B. Perceptive, eclectic and skilled at observing with a strong creative streak.    ")
     print("C. Wry, witty and the friend people go to when they need something, because you'll have it. ")
     print("D. Happy to be invited, just, and always working toward your goals. ")
-    answer = input("> ").strip().lower()
+    answer = get_answers()
     answers.append(answer) 
     if answer == "a":
         gryffindor_score += 1
@@ -138,16 +144,16 @@ def personality_score():
     print("B. Formulate a brilliant plan to anonymously humiliate the bully. ")
     print("C. Offer your friend a cup of tea and tell them you'll help them make peace with the bully. ")
     print("D. Challenge them to a duel and work things out through confrontation.")
-    answer = input("> ").strip().lower()
+    answer = get_answers()
     answers.append(answer) 
     if answer == "a":
         gryffindor_score += 1
     elif answer == "b":
-        slytherin_score  += 1
+        ravenclaw_score  += 1
     elif answer == "c":
         hufflepuff_score += 1
     elif answer == "d":
-        ravenclaw_score += 1
+        slytherin_score += 1
     else:
         print("Not a valid answer. Please enter [A], [B], [C], or [D].")
 
@@ -159,7 +165,7 @@ def personality_score():
     print("B. Nymphadora Tonks")
     print("C. Luna Lovegood ")
     print("D. Severus Snape")
-    answer = input("> ").strip().lower()
+    answer = get_answers()
     answers.append(answer) 
     if answer == "a":
         gryffindor_score += 1
@@ -187,18 +193,17 @@ def personality_score():
 
     return house , answers
 
-
-
-
-
 def main():
 
-    username = input("What's your username?")   
+    print("Welcome to the Hogwarts House Quiz! \nSelect from [a, b, c, or d] to answer. \nAnswer honestly to reveal the Sorting Hat's choice!")
+
+    username = input("What is your name?")   
    
     house, answers = personality_score() 
 
     filename = f"{username}.txt" 
     with open(filename, 'w') as f:
+        f.write(f"Name: {username} \n")
         f.write(f"House: {house}\n") 
 
     print(f"{filename} created with your house: {house}")
